@@ -94,6 +94,7 @@ function nextTask() {
   $('progress').style.width = `${(round.done / APP.roundLength) * 100}%`;
   $('progress').parentElement.setAttribute('aria-valuenow', String(round.done));
   $('progress').parentElement.setAttribute('aria-valuemax', String(APP.roundLength));
+  speak(task.say); // every task is read aloud, not only the first
 }
 
 function choose(button, option) {
@@ -159,7 +160,6 @@ function start() {
   report('round_start');
   report('level', level);
   nextTask();
-  speak(round.task.say);
 }
 
 // ---- wiring ----
